@@ -1,0 +1,20 @@
+{
+  "name": "learnmate-ai",
+  "version": "1.0.0",
+  "description": "LearnMate – Agentic AI for Personalized Course Pathways powered by IBM Granite",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "nodemon server/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "node-fetch": "^2.7.0",
+    "uuid": "^14.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

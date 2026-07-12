@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnMate — AI Course Pathways</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- ─── Top Nav ──────────────────────────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-icon">🎓</span>
+      <span class="brand-name">LearnMate</span>
+      <span class="brand-badge">AI</span>
+    </div>
+    <nav class="topbar-nav">
+      <button class="nav-btn active" data-view="chat">💬 Chat</button>
+      <button class="nav-btn" data-view="roadmap">🗺 Roadmap</button>
+      <button class="nav-btn" data-view="progress">📈 Progress</button>
+      <button class="nav-btn" data-view="explore">🔍 Explore</button>
+    </nav>
+    <div class="topbar-status">
+      <span id="status-dot" class="status-dot connecting"></span>
+      <span id="status-text">Connecting…</span>
+    </div>
+  </header>
+
+  <!-- ─── Main layout ──────────────────────────────────────────────────────── -->
+  <main class="app-shell">
+
+    <!-- ── CHAT VIEW ──────────────────────────────────────────────────────── -->
+    <section id="view-chat" class="view active">
+      <div class="chat-layout">
+
+        <!-- Sidebar -->
+        <aside class="chat-sidebar">
+          <div class="sidebar-card profile-card">
+            <div class="profile-avatar" id="profile-avatar">🎓</div>
+            <div class="profile-info">
+              <div class="profile-name" id="profile-name">Welcome!</div>
+              <div class="profile-domain" id="profile-domain">Choose your path</div>
+              <div class="profile-level" id="profile-level"></div>
+            </div>
+          </div>
+
+          <div class="sidebar-card progress-card">
+            <div class="progress-ring-wrap">
+              <svg class="progress-ring" viewBox="0 0 80 80">
+                <circle class="ring-track" cx="40" cy="40" r="34" />
+                <circle class="ring-fill" id="ring-fill" cx="40" cy="40" r="34"
+                  stroke-dasharray="213.63"
+                  stroke-dashoffset="213.63" />
+              </svg>
+              <span class="ring-pct" id="ring-pct">0%</span>
+            </div>
+            <div class="progress-label">Overall Progress</div>
+            <div class="phase-bars" id="phase-bars"></div>
+          </div>
+
+          <div class="sidebar-card quick-domains">
+            <div class="sidebar-title">Quick Start</div>
+            <div class="domain-chips" id="domain-chips">
+              <button class="domain-chip" data-domain="frontend">💻 Frontend</button>
+              <button class="domain-chip" data-domain="cybersecurity">🔒 Cyber</button>
+              <button class="domain-chip" data-domain="uiux">🎨 UI/UX</button>
+              <button class="domain-chip" data-domain="datascience">📊 Data Sci</button>
+              <button class="domain-chip" data-domain="cloud">☁️ Cloud</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Chat panel -->
+        <div class="chat-panel">
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-welcome">
+              <div class="welcome-logo">🎓</div>
+              <h2>Hi! I'm LearnMate</h2>
+              <p>Your AI-powered learning coach. Tell me your name and what you want to learn, and I'll build you a personalised course roadmap!</p>
+              <button class="btn-primary" id="btn-start-chat">Start Chatting →</button>
+            </div>
+          </div>
+          <div class="chat-typing" id="chat-typing" hidden>
+            <div class="typing-dots"><span></span><span></span><span></span></div>
+            <span>LearnMate is thinking…</span>
+          </div>
+          <div class="chat-input-bar">
+            <textarea
+              id="chat-input"
+              class="chat-input"
+              placeholder="Type a message… (Enter to send)"
+              rows="1"
+              disabled
+            ></textarea>
+            <button id="btn-send" class="btn-send" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── ROADMAP VIEW ────────────────────────────────────────────────────── -->
+    <section id="view-roadmap" class="view">
+      <div class="view-header">
+        <h1>📍 Your Learning Roadmap</h1>
+        <p id="roadmap-subtitle">Complete your chat assessment to generate your roadmap.</p>
+      </div>
+      <div id="roadmap-container" class="roadmap-container">
+        <div class="empty-state">
+          <div class="empty-icon">🗺</div>
+          <h3>No roadmap yet</h3>
+          <p>Chat with LearnMate to get your personalised roadmap.</p>
+          <button class="btn-primary" onclick="switchView('chat')">Go to Chat →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PROGRESS VIEW ───────────────────────────────────────────────────── -->
+    <section id="view-progress" class="view">
+      <div class="view-header">
+        <h1>📈 Your Progress</h1>
+        <p>Track every milestone on your learning journey.</p>
+      </div>
+      <div id="progress-container" class="progress-container">
+        <div class="empty-state">
+          <div class="empty-icon">📈</div>
+          <h3>No progress yet</h3>
+          <p>Complete courses in your roadmap to track progress here.</p>
+          <button class="btn-primary" onclick="switchView('roadmap')">View Roadmap →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── EXPLORE VIEW ────────────────────────────────────────────────────── -->
+    <section id="view-explore" class="view">
+      <div class="view-header">
+        <h1>🔍 Explore Domains</h1>
+        <p>Browse all learning tracks and dive straight in.</p>
+      </div>
+      <div class="explore-grid" id="explore-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
